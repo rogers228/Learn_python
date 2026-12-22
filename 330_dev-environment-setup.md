@@ -96,3 +96,16 @@ curl -sS [https://api.specic.date/health](https://api.specic.date/health)
   <Elicitation label="把這份文件寫入 repo 並補齊 Python venv 慣例" query="請幫我補充 docs/330_dev-environment-setup.md 中 Python 虛擬環境與 keyring 首次登入的驗收細節。"/>
   <Elicitation label="回到主線：實作桌面登入與 /api/v1/images 路由" query="開發環境文件先記下，請依照 docs/125_desktop-image-manager-architecture.md 開始實作 apps/api-server 的桌面 Bearer Token 登入與 /api/v1/images 路由。"/>
 </ElicitationsGroup>
+
+
+
+
+
+
+## 其他
+請說明 keyring，請給我概念
+
+keyring 是 python 的第三方套件，提供python介面，真正加密與保存憑證的是 Windows Credential Manager
+本地程式驗證 token 得到後，不把認證的 token 寫進 .env 或 json檔，而是交給作業系統的憑證庫加密保存，需要時再請系統解鎖拿出來，存為檔案容易外洩，交由作token業系統，更安全。
+
+keyring 只處理保管 token的，先完成身分驗證、拿到 api-server 發出的 Desktop Bearer Token，才呼叫 keyring 把它存進作業系統憑證庫。
